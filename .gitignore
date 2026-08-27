@@ -1,0 +1,4 @@
+/alertmanager-slack-threader
+/data/
+*.tmp
+.DS_Store
