@@ -14,6 +14,17 @@ notification for an alert group posts a new message, every later
 notification for that same group (more alerts firing, or the group
 resolving) replies into that message's thread instead.
 
+> **Update, 2026-09-29:** Alertmanager merged native support for this
+> ([`post_updates_to_thread`](https://github.com/prometheus/alertmanager/pull/5540),
+> closing [#3221](https://github.com/prometheus/alertmanager/issues/3221)).
+> It's implemented on top of the same clustered `nflog` store Alertmanager
+> already uses for `update_message`, so it stays correct across replicas in a
+> way an external relay structurally can't match. If you're on a recent
+> enough Alertmanager and already using the bot-token Slack flow, use the
+> native option instead, it's the better long-term choice. This relay still
+> works and this repo isn't going anywhere, but for new setups the native
+> option should be your first stop.
+
 ## Why this exists
 
 Two long-open issues document this exact pain with real demand and no
